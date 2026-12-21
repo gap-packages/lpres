@@ -144,3 +144,35 @@ InstallMethod( ImageElm,
    return( ImagesRepresentative( lift, 
            ElementOfFpGroup( ElementsFamily( FamilyObj( Source( lift ) ) ), w ) ) );
    end);
+
+############################################################################
+##
+#M  KernelOfMultiplicativeGeneralMapping( <map> )
+##
+## The cosets of the kernel correspond to the elements of the image, on which
+## the generators act by multiplication.
+##
+InstallMethod( KernelOfMultiplicativeGeneralMapping,
+  "for a homomorphism from an LpGroup to a permutation group", true,
+  [ IsMapping and HasMappingGeneratorsImages 
+    and IsToPermGroupGeneralMappingByImages ], 0,
+  function( map )
+  local G,	# source of <map>
+	elms,	# elements of the image, starting with the identity
+	Tab,	# coset table of the kernel
+	x,g;	# loop variables
+
+  G := Source( map );
+  if not IsLpGroup( G ) then TryNextMethod(); fi;
+
+  elms := AsSSortedList( Image( map ) );
+  Tab  := [];
+  for x in GeneratorsOfGroup( G ) do
+    g := x^map;
+    Add( Tab, List( elms, y -> PositionSorted( elms, y * g ) ) );
+    Add( Tab, List( elms, y -> PositionSorted( elms, y * g^-1 ) ) );
+  od;
+  StandardizeTable( Tab );
+
+  return( SubgroupLpGroupByCosetTable( G, Tab ) );
+  end);

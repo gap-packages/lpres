@@ -5,12 +5,28 @@
 
 ############################################################################
 ##
-#M PermutationRepresentation
+#M FactorCosetAction
 ##
 ############################################################################
 InstallMethod( FactorCosetAction,
   "for a group and a subgroup of an LpGroup", true,
   [ IsLpGroup, IsSubgroupLpGroup ], 0,
+  function( G, U )
+  local phi;	# the action of the underlying free group
+
+  phi := LPRES_FactorCosetActionOfFreeGroup( G, U );
+  return( GroupHomomorphismByImagesNC( G, Range( phi ), 
+          GeneratorsOfGroup( G ), MappingGeneratorsImages( phi )[2] ) );
+  end );
+
+############################################################################
+##
+#F LPRES_FactorCosetActionOfFreeGroup( <G>, <U> )
+##
+## the action of the free group underlying <G> on the cosets of <U> in <G>
+##
+############################################################################
+InstallGlobalFunction( LPRES_FactorCosetActionOfFreeGroup,
   function( G, U )
   local F,	# the underlying free group 
 	Tab,	# coset table of <U> in <G>
@@ -55,7 +71,7 @@ InstallMethod( PeriodicityOfSubgroupPres,
   # initialization
   sig := EndomorphismsOfLpGroup( G )[1];
   Tab := CosetTableInWholeGroup( U );
-  phi := FactorCosetAction( G, U );
+  phi := LPRES_FactorCosetActionOfFreeGroup( G, U );
 
   # check for 'reduction' as in [Har10b]
   img := FreeGeneratorsOfLpGroup( G );
@@ -475,7 +491,7 @@ InstallMethod( IsomorphismLpGroup,
   ell := j-i;;
   sig := EndomorphismsOfLpGroup( G )[1];;
   F   := FreeGroupOfWholeGroup( U );
-  phi := FactorCosetAction( G, U );
+  phi := LPRES_FactorCosetActionOfFreeGroup( G, U );
   RW  := ReidemeisterMap( U );
   Trans := SchreierData( U ).trans;
 
