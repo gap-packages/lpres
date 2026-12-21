@@ -299,7 +299,7 @@ InstallMethod( EndomorphismsOfFRSchurMultiplier,
       else 
         if NilpotencyClassOfGroup( NilpotentQuotient( G, c ) ) < c then 
           Info( InfoLPRES, 1, "The group has a maximal nilpotent quotient of",
-                            " class ", Maximum( Q.Weights ) );
+                            " class ", NilpotencyClassOfGroup( NilpotentQuotient( G, c ) ) );
           return( fail );
         fi;
         Q := NilpotentQuotientSystem( G );
@@ -318,8 +318,8 @@ InstallMethod( EndomorphismsOfFRSchurMultiplier,
       Q := SmallerQuotientSystem( NilpotentQuotientSystem( G ), c );
     else 
       if NilpotencyClassOfGroup( NilpotentQuotient( G, c ) ) < c then 
-        Info( InfoWarning, 0, "The group has a maximal nilpotent quotient of",
-                              " class ", Maximum( Q.Weights ) );
+        Info( InfoLPRES, 1, "The group has a maximal nilpotent quotient of",
+                              " class ", NilpotencyClassOfGroup( NilpotentQuotient( G, c ) ) );
         return( fail );
       fi;
       Q := NilpotentQuotientSystem( G );
@@ -807,7 +807,7 @@ InstallMethod( EpimorphismCoveringGroups,
       else
         if NilpotencyClassOfGroup( NilpotentQuotient( G, d ) ) < d then 
           Info( InfoLPRES, 1, "The group has a maximal nilpotent quotient of",
-                            " class ", Maximum( Qd.Weights ) );
+                            " class ", NilpotencyClassOfGroup( NilpotentQuotient( G, d ) ) );
           return( fail );
         fi;
         Qd  := NilpotentQuotientSystem( G );
@@ -846,7 +846,7 @@ InstallMethod( EpimorphismCoveringGroups,
     else
       if NilpotencyClassOfGroup( NilpotentQuotient( G, d ) ) < d then
         Info( InfoLPRES, 1, "The group has a maximal nilpotent quotient of",
-                          " class ", Maximum( Qd.Weights ) );
+                          " class ", NilpotencyClassOfGroup( NilpotentQuotient( G, d ) ) );
         return( fail );
       fi;
       Qc := SmallerQuotientSystem( NilpotentQuotientSystem( G ), c );
