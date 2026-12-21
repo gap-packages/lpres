@@ -121,8 +121,8 @@ further details we refer to the diploma thesis <Cite Key="H08"/>.
 <ManSection><Oper Name="FreeEngelGroup" Arg="num n"/>
 <Description>
   returns an L-presentation for the free <A>n</A>-Engel group on
-  <A>num</A> generators; that is, the free group in the variety of
-  <A>num</A>-generated groups satisfying the <A>n</A>-Engel
+  <A>num</A> generators; that is, the free group on <A>num</A>
+  generators in the variety of groups satisfying the <A>n</A>-Engel
   identity.
 </Description>
 </ManSection>
@@ -138,9 +138,9 @@ further details we refer to the diploma thesis <Cite Key="H08"/>.
 <ManSection><Oper Name="FreeNilpotentGroup" Arg="num c"/>
 <Description>
   returns an L-presentation for the free nilpotent group of class
-  <A>c</A> on <A>num</A> generators; that is, the free group in the
-  variety of <A>num</A>-generated, nilpotent groups with nilpotency
-  class <A>c</A>.
+  <A>c</A> on <A>num</A> generators; that is, the free group on
+  <A>num</A> generators in the variety of nilpotent groups with
+  nilpotency class at most <A>c</A>.
 </Description>
 </ManSection>
 
@@ -399,7 +399,7 @@ element obtained by replacing each occurrence of a generator in
 <C>gens</C> and <C>imgs</C> need to have the same length.<P/>
 
 Equality test of elements of L-presented groups is implemented using
-the operation <Ref Func="NqEpimorphismNilpotentQuotient" BookName="nq"/> to compare
+the operation <Ref Oper="NqEpimorphismNilpotentQuotient"/> to compare
 the images in a nilpotent quotient of the group. The implemented
 method successively increases the class of the considered quotient
 until the images differ. Hence, this method may not terminate and it

@@ -55,7 +55,7 @@ quotient, this method will not terminate.
 This method returns an epimorphism from the L-presented group <A>g</A>
 onto a nilpotent quotient. If the optional argument is an
 integer <A>c</A>, the epimorphism is onto the maximal class-<A>c</A>
-quotient <M>g//\gamma_{c+1}(g)</M>. If no second argument is given,
+quotient <M>g/\gamma_{c+1}(g)</M>. If no second argument is given,
 this method attempts to compute an epimorphism onto the largest
 nilpotent quotient of <A>g</A>. If <A>g</A> does not have a largest
 nilpotent quotient, this method will not terminate.<P/>
@@ -168,7 +168,7 @@ gap> List( rels, x -> x^endos[1] );
 ]]></Example>
 
 The property <Ref Prop="IsInvariantLPresentation"/> can be set manually using
-<C>SetInvariantLPresentation</C>:
+<C>SetIsInvariantLPresentation</C>:
 <Example><![CDATA[
 gap> SetIsInvariantLPresentation( G, true );
 gap> NilpotentQuotient( G, 4 );
@@ -217,7 +217,7 @@ gap> StringTime( time );
 
 For an invariantly L-presented group <M>G</M>, our algorithm computes
 a nilpotent presentation for <M>G/\gamma_{c+1}(G)</M> by computing a
-<A>weighted nilpotent quotient system</A> for <M>G/G'</M> and
+<E>weighted nilpotent quotient system</E> for <M>G/G'</M> and
 extending it inductively to a weighted nilpotent quotient system for
 <M>G/\gamma_{c+1}(G)</M>.<P/>
 
