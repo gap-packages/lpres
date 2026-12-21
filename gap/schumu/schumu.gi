@@ -578,7 +578,7 @@ InstallGlobalFunction( LPRES_BuildCoveringGroup,
       elif orders[j] = 0 then 
         # a_j^-1 a_i = a_i a_j^-1 u_{ij}^{+-}
         rhs      := ExponentsByObj( ftl, GetConjugate( ftl, -j, i ) );
-        rhsTails := rhs{[1..b-1]};
+        rhsTails := rhs{[b..Length(rhs)]};
         if not IsZero( rhsTails ) then 
           rhs := Concatenation( rhs{[1..b-1]}, 
                                 LPRES_RowReduce( rhsTails, HNF ){Gens} );
