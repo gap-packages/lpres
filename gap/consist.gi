@@ -103,7 +103,7 @@ InstallGlobalFunction( LPRES_CheckConsistencyRelations,
           if IsBound( coll![ PC_POWERS ][i] ) then
             repeat 
               ev1 := ExponentsByObj( coll, [j,1] );
-            until CollectWordOrFail( coll, ev1, coll![ PC_POWERS ][i] );
+            until CollectWordOrFail( coll, ev1, coll![ PC_POWERS ][i] )<>fail;
           else 
             ev1 := ExponentsByObj( coll, [j,1] );
           fi;
