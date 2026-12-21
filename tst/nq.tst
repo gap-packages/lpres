@@ -29,5 +29,14 @@ Pcp-group with orders [ 2 ]
 gap> NqEpimorphismNilpotentQuotient( G, 4 );
 [ a ] -> [ g1 ]
 
+# IsInvariantLPresentation if the nilpotent quotients give no obstruction
+gap> F := FreeGroup( "a", "b" );;
+gap> G := LPresentedGroup( F, [ F.1^2 ], [ GroupHomomorphismByImages( F, F,
+> [ F.1, F.2 ], [ F.1*F.2, F.2 ] ) ], [ F.2 ] );;
+gap> IL := InfoLevel( InfoWarning );; SetInfoLevel( InfoWarning, 0 );
+gap> IsInvariantLPresentation( G );
+Error, cannot decide whether <G> is invariantly L-presented
+gap> SetInfoLevel( InfoWarning, IL );
+
 #
 gap> STOP_TEST("nq.tst");
