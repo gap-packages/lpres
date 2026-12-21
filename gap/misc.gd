@@ -5,7 +5,7 @@
 
 ############################################################################
 ##
-#F  LPRES_WordsOfLengthAtMostN( <list>, <n> )
+#F  LPRES_WordsOfLengthAtMostN( <list>, <n>, <one> )
 ##   
 ## returns a list of all words of <list> of length at most <n>
 ##
