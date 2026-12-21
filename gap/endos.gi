@@ -21,7 +21,7 @@ InstallGlobalFunction( LPRES_EndomorphismsOfCover,
         map,	# loop variable to determine 'endos'
 	imgs,	# loop variable to build the endomorphisms
 	endos,	# set of endomorphisms of the covering group
-	obj, 	# loop variable do determine the 'imgs'
+	obj, 	# loop variable to determine the 'imgs'
 	i,j,k,	# loop variables
 	w,	# word in the Pcp group
 	A,	# set of endos as matrices, set of (it.) rels as vectors

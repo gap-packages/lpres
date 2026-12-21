@@ -120,12 +120,12 @@ InstallMethod( CosetTableInWholeGroup,
   ind := Length( Tab[1] );;
   Sym := SymmetricGroup( ind );
 
-  # proof that all relator-tables are closed or enforce coincidences
+  # prove that all relator-tables are closed or enforce coincidences
   phi := GroupHomomorphismByImagesNC( FreeGroupOfLpGroup( G ), Sym,
  			  FreeGeneratorsOfLpGroup( G ),
                           List( Tab{[ 1, 3 .. Length(Tab)-1 ]}, PermList ) );
 
-  # check if <Tab> is a already a coset-table; otherwise enforce coincidences
+  # check if <Tab> is already a coset-table; otherwise enforce coincidences
   Maps := [ phi ];;
   img  := FreeGeneratorsOfLpGroup( G );
   j    := 1;
@@ -613,7 +613,7 @@ InstallGlobalFunction( LPRES_EnforceCoincidences,
 #F LowIndexSubgroupsLpGroupByFpGroup
 ##
 InstallMethod( LowIndexSubgroupsLpGroupByFpGroup,
-  "for an LpGroup, a positive integers, and the index", true,
+  "for an LpGroup, a positive integer, and the index", true,
   [ IsLpGroup, IsPosInt, IsPosInt ], 0,
   function( G, its, ind )
   local g, LIS, fam, it, U;

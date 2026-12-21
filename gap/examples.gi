@@ -147,7 +147,7 @@ InstallGlobalFunction(ExamplesOfLPresentations,
            LPresentedGroup(F,[a^3],endos,itrels));
     SetSize( G, infinity );
   elif n=8 then 
-    # An index-3 subgroups of the Gupta-Sidki group
+    # An index-3 subgroup of the Gupta-Sidki group
     Info(InfoLPRES,1,"An index-3 subgroup of the Gupta-Sidki group");
     F:=FreeGroup("t","u","v");
     t:=F.1;    u:=F.2;    v:=F.3; 
@@ -336,7 +336,7 @@ InstallMethod( FreeBurnsideGroup,
 	rels,	# fixed relators
 	itrels,	# iterated relators
 	endos,	# substitutions of the $L$-presentations
-	imgs,	# generators images of a substitution
+	imgs,	# generator images of a substitution
 	j;	# loop variable
 
   Info(InfoLPRES,1,"The Free Burnside Group B(",m,",",n,")\n");

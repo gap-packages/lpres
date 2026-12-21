@@ -200,7 +200,7 @@ Attr="UnderlyingInvariantLPresentation"/> which works quite well on
 the <Ref Func="ExamplesOfLPresentations"/>. However, in the worst
 case, this method will return the underlying ascending
 L-presentation. The following example shows the influence of this
-choice to the runtime of the nilpotent quotient algorithm. After
+choice on the runtime of the nilpotent quotient algorithm. After
 defining the group <M>G</M> as above, we set the attribute <Ref
 Attr="UnderlyingInvariantLPresentation"/> as follows:
 <Example><![CDATA[
@@ -292,7 +292,7 @@ rec( Lpres := <L-presented group on the generators [ a, b, c, d ]>,
 </ManSection>
 </Section>
 
-<Section><Heading>Attributes of L-presented groups related with the nilpotent quotient algorithm</Heading><P/>
+<Section><Heading>Attributes of L-presented groups related to the nilpotent quotient algorithm</Heading><P/>
 
 To avoid repeated extensions of a weighted nilpotent quotient system
 the largest known quotient system is stored as an attribute of the

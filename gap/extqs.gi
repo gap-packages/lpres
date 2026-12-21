@@ -63,7 +63,7 @@ InstallMethod( ExtendQuotientSystem,
   # build the endomorphisms
   A:=LPRES_EndomorphismsOfCover( Q.Lpres, ftl, Imgs, Defs, weights );
 
-  # if the endomorphisms do not induces endomorphisms of the multiplier
+  # if the endomorphisms do not induce endomorphisms of the multiplier
   if A = fail then 
     return(fail);
   fi;
@@ -98,7 +98,7 @@ InstallMethod( ExtendQuotientSystem,
 			StringTime(Runtime()-time));
   
   if Length(HNF.mat)=0 then 
-    # the presentation ftl satisfy the relations and is consistent
+    # the presentation ftl satisfies the relations and is consistent
     QS:=rec();
     QS.Lpres:=Q.Lpres;
     QS.Weights:=weights;
@@ -119,7 +119,7 @@ InstallMethod( ExtendQuotientSystem,
     return(QS);
   else 
     # use the Hermite normal form to compute a consistent presentation 
-    # that satisfy the relations
+    # that satisfies the relations
     return(LPRES_BuildNewCollector(Q,ftl,HNF,weights,Defs,Imgs));
   fi;
   end);

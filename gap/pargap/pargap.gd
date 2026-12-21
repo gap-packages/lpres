@@ -10,7 +10,7 @@ if IsMaster() then BroadcastMsg("LoadPackage(\"LPRES\")"); fi;
 DeclareGlobalFunction( "LPRESPar_CollectorToFunction" );
 DeclareGlobalFunction( "LPRESPar_MapRelations" );
 
-# declaration for store.gi
+# declaration for storing.gi
 DeclareGlobalFunction( "LPRESPar_MapRelationsStoring" );
 
 # declaration for consist.gi

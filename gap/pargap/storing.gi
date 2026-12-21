@@ -78,7 +78,7 @@ InstallMethod( ExtendQuotientSystem,
   b := Position( weights, Maximum( weights ) );
   n := ftl![ PC_NUMBER_OF_GENERATORS ];
   
-  # Check the consisistency relations
+  # Check the consistency relations
   Info( InfoLPRES, 1, "Checking the consistency relations..." );
   HNF := LPRESPar_CheckConsistencyRelations( ftl, weights );
  
@@ -164,7 +164,7 @@ InstallMethod( ExtendQuotientSystem,
 
   Info( InfoLPRES, 1, "Extend the quotient system..." );
   if Length(HNF.mat)=0 then 
-    # the presentation ftl satisfy the relations and is consistent
+    # the presentation ftl satisfies the relations and is consistent
     QS := rec( Lpres       := Q.Lpres,
                Weights     := weights,
 	       Definitions := Defs,
@@ -279,7 +279,7 @@ InstallOtherMethod( ExtendQuotientSystem,
   b := Position( weights, Maximum( weights ) );
   n := ftl![ PC_NUMBER_OF_GENERATORS ];
   
-  # Check the consisistency relations
+  # Check the consistency relations
   if Length( HNF.Heads ) = 0 then 
     Info( InfoLPRES, 1, "Checking the consistency relations..." );
     HNF := LPRESPar_CheckConsistencyRelations( ftl, weights );
@@ -398,7 +398,7 @@ InstallOtherMethod( ExtendQuotientSystem,
 
   Info( InfoLPRES, 1, "Extend the quotient system..." );
   if Length(HNF.mat)=0 then 
-    # the presentation ftl satisfy the relations and is consistent
+    # the presentation ftl satisfies the relations and is consistent
     QS := rec( Lpres       := Q.Lpres,
                Weights     := weights,
 	       Definitions := Defs,

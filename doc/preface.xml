@@ -1,6 +1,6 @@
 <Chapter><Heading>The &lpres; package</Heading> 
 This package was written by René Hartung in 2009; maintenance has been
-overtaken by Laurent Bartholdi, who translated the manual to &GAPDoc;.
+taken over by Laurent Bartholdi, who translated the manual to &GAPDoc;.
 
 <Section><Heading>Introduction</Heading>
 In 1980, Grigorchuk <Cite Key="Grigorchuk80"/> gave an example of an infinite,
@@ -8,7 +8,7 @@ finitely generated torsion group which provided a first explicit
 counter-example to the General Burnside Problem. This counter-example
 is nowadays called the <E>Grigorchuk group</E> and was originally defined
 as a group of transformations of the unit interval which preserve the
-Lebesgue measure. Beside being a counter-example to the General Burnside
+Lebesgue measure. Besides being a counter-example to the General Burnside
 Problem, the Grigorchuk group was a first example of a group with an
 intermediate growth function (see <Cite Key="Grigorchuk83"/>) and was used in
 the construction of a finitely presented amenable group which is not
@@ -38,7 +38,7 @@ L-presented (e.g. the Free Burnside- and the Free <M>n</M>-Engel groups).<P/>
 The &lpres;-package defines new &GAP; objects to work
 with finitely L-presented groups. The main part of the package is a
 nilpotent quotient algorithm for finitely L-presented groups; that
-is, an algorithm which takes as input a finitelyL-presented group
+is, an algorithm which takes as input a finitely L-presented group
 <M>G</M> and a positive integer <M>c</M>. It computes a polycyclic presentation
 for the lower central series quotient <M>G/\gamma_{c+1}(G)</M>.  Therefore,
 a nilpotent quotient algorithm can be used to determine the abelian
@@ -49,7 +49,7 @@ invariants of the lower central series sections
 Our nilpotent quotient algorithm generalizes Nickel's algorithm for
 finitely presented groups (see <Cite Key="Nickel96"/>) which is
 implemented in the <Package>NQ</Package>-package; see <Cite
-Key="nq"/>. In difference to the <Package>NQ</Package>-package, the
+Key="nq"/>. In contrast to the <Package>NQ</Package>-package, the
 &lpres;-package is implemented in &GAP; only.<P/>
 
 Since finite L-presentations generalize finite presentations, our
