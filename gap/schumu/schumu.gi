@@ -795,7 +795,13 @@ InstallMethod( EpimorphismCoveringGroups,
 	Cov,	# list of quotient systems of the covering groups
 	i;	# loop variable
   
-  if d <= c then return( fail ); fi;
+  if d < c then return( fail ); fi;
+
+  if d = c then 
+    # this computes and stores the covering group
+    if FiniteRankSchurMultiplier( G, c ) = fail then return( fail ); fi;
+    return( IdentityMapping( Range( CoveringGroups( G )[c].Epimorphism ) ) );
+  fi;
 
   if HasCoveringGroups( G ) then 
     if IsBound( CoveringGroups( G )[d] ) then 
@@ -893,7 +899,8 @@ InstallMethod( EpimorphismCoveringGroups,
 ##
 ## computes an epimorphism from the FiniteRankSchurMultiplier of the class-
 ## <int1> quotient onto the FiniteRankSchurMultiplier of the class-<int2>
-## quotient by restricting `EpimorphismCoveringGroups'.
+## quotient by restricting `EpimorphismCoveringGroups'. Returns fail if G has
+## no quotient of class <int1>.
 ##
 InstallMethod( EpimorphismFiniteRankSchurMultipliers,
   "for invariantly L-presented groups", true, 
@@ -903,6 +910,7 @@ InstallMethod( EpimorphismFiniteRankSchurMultipliers,
   if d < c then
     Error( "epimorphism from ", d," onto ",c," Schur multiplier");
   fi;
+  if FiniteRankSchurMultiplier( G, d ) = fail then return( fail ); fi;
   return( GroupHomomorphismByImagesNC( FiniteRankSchurMultiplier( G, d ),
           FiniteRankSchurMultiplier( G, c ),
           GeneratorsOfGroup( FiniteRankSchurMultiplier( G, d ) ),
