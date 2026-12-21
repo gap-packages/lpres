@@ -169,6 +169,15 @@ DeclareOperation( "EpimorphismFromFpGroup", [ IsLpGroup, IsPosInt ] );
 
 ############################################################################
 ##
+#A  LPRES_LiftToFpGroup( <map> )
+##
+## lifts the homomorphism <map> from a subgroup of finite index in an LpGroup
+## to a subgroup of an FpGroup, see homs.gi.
+##
+DeclareAttribute( "LPRES_LiftToFpGroup", IsMapping );
+
+############################################################################
+##
 #O  SplitExtensionByAutomorphismsLpGroup ( <G>, <H>, <auts> )
 ##
 ## returns the split extension of <G> by <H> where the action of each 
