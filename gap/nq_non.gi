@@ -472,7 +472,7 @@ InstallOtherMethod( NqEpimorphismNilpotentQuotient,
   elif HasLargestNilpotentQuotient(G) and Length(NilpotentQuotients(G)) < c then
     Info( InfoLPRES, 1, "The group has a largest nilpotent quotient of class ",
           NilpotencyClassOfGroup(LargestNilpotentQuotient(G)) );
-    return(LargestNilpotentQuotient(G));
+    return(NilpotentQuotients(G)[Length(NilpotentQuotients(G))]);
   else
     H:=NilpotentQuotient(G,c);
     if not HasLargestNilpotentQuotient( G ) then 
