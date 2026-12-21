@@ -254,7 +254,7 @@ InstallGlobalFunction(ExamplesOfLPresentations,
     SetIsInvariantLPresentation( G, true );
     SetSize( G, infinity );
   else
-    Error("<n> must be an integer less than 12");
+    Error("<n> must be a positive integer at most 12");
   fi;
 
   return(G);
