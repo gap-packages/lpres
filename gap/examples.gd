@@ -8,7 +8,7 @@
 #F  ExamplesOfLPresentations (n)
 ##
 ## Returns some important examples of L-presented groups (e.g. Grigorchuk).
-## (from "Endomorphic presentations of Branch Groups", Laurent Bartholdi")
+## (from "Endomorphic presentations of Branch Groups", Laurent Bartholdi)
 ##
 DeclareGlobalFunction( "ExamplesOfLPresentations" );
 
@@ -63,10 +63,10 @@ DeclareConstructor( "LamplighterGroup", [ IsLpGroup, IsPosInt ]);
 
 ############################################################################
 ##
-#C  IASubgroup( <automorphism group of free group> )
+#O  EmbeddingOfIASubgroup( <automorphism group of free group> )
 ##
 ## returns an L-presentation for the IA subgroup of the automorphism group
-## of a free group, i.e. the group of automorphism that act trivially on
+## of a free group, i.e. the group of automorphisms that act trivially on
 ## the abelianization.
 ##
 ############################################################################

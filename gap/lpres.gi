@@ -127,7 +127,7 @@ InstallMethod( \*,
 ##
 #M  MappedWord ( word, gens, imgs )
 ## 
-## replaces each occurence of a generators from <gens> in <word> by its 
+## replaces each occurrence of a generator from <gens> in <word> by its 
 ## image in <imgs>.
 ##
 InstallOtherMethod( MappedWord,
@@ -163,7 +163,7 @@ InstallMethod( Display,
    "for L-presented groups", true,
    [ IsLpGroup and IsGroupOfFamily ], 0,
    function( G )
-   local   gens,       # generators o the free group
+   local   gens,       # generators of the free group
            rels,       # relators of <G>
            endos,      # endomorphisms of <G>
            itrels,     # iterated relators of <G>
@@ -372,7 +372,7 @@ InstallGlobalFunction( LPresentedGroup,
 
 ############################################################################
 ##
-#P  IsAscendingLPresentationt( <G> )
+#P  IsAscendingLPresentation( <G> )
 ##
 InstallMethod( IsAscendingLPresentation,
   "for L-presented groups",
@@ -401,14 +401,14 @@ InstallMethod( IsInvariantLPresentation,
   fi;
   end);
 
-# check whether the endomorphism of the free group induce endomorphisms of
+# check whether the endomorphisms of the free group induce endomorphisms of
 # the multiplier and if we can extend the quotient system
 # (this method may determine whether the group is NOT invariantly L-presented)
 InstallMethod( IsInvariantLPresentation,
   "using the nilpotent quotient algorithm", true,
   [ IsLpGroup ], 0,
   function( G )
-  local g,	# a copy of the original LpGroup <g>
+  local g,	# a copy of the original LpGroup <G>
 	H;	# nilpotent quotients of <g>
   
   Info( InfoWarning, 1, "using the nilpotent quotient algorithm" );
@@ -547,7 +547,7 @@ InstallMethod( EpimorphismFromFpGroup,
   local G, 	# the finitely presented group
   	F, 	# free group for <G>
 	rels,	# relators for <G>
- 	Endos,	# set endomorphisms that acts on the iterated relations
+ 	Endos,	# set of endomorphisms that act on the iterated relations
 	sig;	# loop variable
    
   F    := FreeGroupOfLpGroup( L );
@@ -572,7 +572,7 @@ InstallMethod( EpimorphismFromFpGroup,
 #M  SplitExtensionByAutomorphismsLpGroup ( <G>, <H>, <auts> )
 ##
 ## returns the split extension of <G> by <H> where the action of each 
-## generator of <H> on <G> is given by an automorphisms <aut>: <H> -> <G> 
+## generator of <H> on <G> is given by an automorphism <aut> of <G> 
 ## in the list <auts>.
 ##
 InstallMethod( SplitExtensionByAutomorphismsLpGroup,
@@ -585,7 +585,7 @@ InstallMethod( SplitExtensionByAutomorphismsLpGroup,
 	FgensG,	# generators of the free group corr. to those of <G>
 	FgensH,	# generators of the free group corr. to those of <H>
 	endo,	# an endomorphism
-	map,	# MappingGeneratorsImages of <end>
+	map,	# MappingGeneratorsImages of <endo>
 	endos,	# endomorphisms of the L-presentation of the split extension
 	itrels,	# iterated relators of the split extension
 	rels,	# fixed relators of the split extension
@@ -640,11 +640,11 @@ InstallMethod( SplitExtensionByAutomorphismsLpGroup,
 #M  SplitExtensionByAutomorphismsLpGroup ( <G>, <H>, <auts> )
 ##
 ## returns the split extension of <G> by <H> where the action of each 
-## generator of <H> on <G> is given by an automorphisms <aut>: <H> -> <G> 
+## generator of <H> on <G> is given by an automorphism <aut> of <G> 
 ## in the list <auts>.
 ##
 InstallMethod(SplitExtensionByAutomorphismsLpGroup,
-  "for L-presented groups and a list of automorphism", true,
+  "for L-presented groups and a list of automorphisms", true,
   [ IsLpGroup, IsLpGroup, IsList ], 0,
   function( G, H, auts )
   local gensG,	# generators of <G> 
@@ -653,7 +653,7 @@ InstallMethod(SplitExtensionByAutomorphismsLpGroup,
 	FgensG,	# generators of the free group corr. to those of <G>
 	FgensH,	# generators of the free group corr. to those of <H>
 	endo,	# an endomorphism
-	map,	# MappingGeneratorsImages of <end>
+	map,	# MappingGeneratorsImages of <endo>
 	endos,	# endomorphisms of the L-presentation of the split extension
 	itrels,	# iterated relators of the split extension
 	rels,	# fixed relators of the split extension
@@ -729,7 +729,7 @@ InstallMethod( \=,
    if UnderlyingElement(left) = UnderlyingElement(right) then 
      return(true);
    else
-     # use the nilpotent quotient algorithm and seek for a quotient 
+     # use the nilpotent quotient algorithm and seek a quotient 
      # where both elements differ
      Info( InfoWarning, 1, "EQ using a nilpotent quotient algorithm" );
 

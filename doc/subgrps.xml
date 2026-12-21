@@ -11,7 +11,7 @@ implemented, and computes presentations for such subgroups.
 
 There are two ways of defining subgroups of finite index of an <A>lpgroup</A>.
 The first is to define the subgroup by its generators while the second
-defines the subgroup by a coset-table. Generators of subgroup of the 
+defines the subgroup by a coset-table. Generators of a subgroup of the 
 latter type can be computed with the usual Schreier-algorithm.
 
 <ManSection><Func Name="Subgroup" Arg="G gens"/>
@@ -148,7 +148,7 @@ which are applied to the iterated relations.
 <ManSection><Var Name="LPRES_CosetEnumerator"/>
 <Description>
 defines the coset enumeration process used for finitely presented groups.
-It should be a function which take as input a subgroup <A>h</A> of a finitely
+It should be a function which takes as input a subgroup <A>h</A> of a finitely
 presented group and it computes a coset table in the whole group.
 Once the <Package>ACE</Package>-package is loaded, the default is the
 following method

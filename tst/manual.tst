@@ -262,4 +262,4 @@ gap> endos := EndomorphismsOfLpGroup(ia);;
 gap> ForAll([1..Length(endos)],i->ForAll(GeneratorsOfGroup(FreeGroupOfLpGroup(ia)),x->(x^endos[i])^freemap=(x^freemap)^ia!.Gendos[i]));
 true
 
-gap> STOP_TEST( "ManualExamples.tst", 100000);
+gap> STOP_TEST( "manual.tst", 100000);

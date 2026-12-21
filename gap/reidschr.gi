@@ -153,7 +153,7 @@ InstallMethod( SchreierData,
 ##
 #M  FreeGeneratorsOfFullPreimage
 ##
-## computes the free generator of the preimage in the free group
+## computes the free generators of the preimage in the free group
 ##
 ############################################################################
 InstallMethod( FreeGeneratorsOfFullPreimage,
@@ -180,7 +180,7 @@ InstallMethod( ReidemeisterRewriting,
 	i,j,t; 	# loop variables
 
 
-  # intialization
+  # initialization
   Gens  := SchreierData( U ).gens;
   FGens := FreeGeneratorsOfGroup( SchreierData( U ).FreeGrp ); 
   Tab   := CosetTableInWholeGroup( U );
@@ -300,7 +300,7 @@ InstallMethod( FreeProductOp,
   local Lp,		# the free product
 	FG,FH,F,	# underlying free groups,
 	fgens,		# free generators of <F>
-	mapG,mapH,	# embeddings of <FG> and <FG> into <F>
+	mapG,mapH,	# embeddings of <FG> and <FH> into <F>
 	frels, irels,	# fixed and iterated relations of <Lp>
 	endos,endo;	# iterating endomorphisms of <G>
 
@@ -640,7 +640,7 @@ InstallGlobalFunction( LPRES_Orbits,
   orbs := [];
   reps := [];
  
-  # compute the partion into F-orbits
+  # compute the partition into F-orbits
   while IsBound( O[1] ) do 
     pnt :=  O[1];
     orb := LPRES_OrbStab( F, pnt, fgens, gensact );

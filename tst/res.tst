@@ -1,6 +1,6 @@
 ############################################################################
 ##
-#W  res.gi 			The LPRES-package		René Hartung
+#W  res.tst 			The LPRES-package		René Hartung
 ##
 
 gap> START_TEST("Checking some self-similar groups");

@@ -43,7 +43,7 @@ quotient onto the covering group of the class-<A>c</A> quotient.
 <Description>
 computes an epimorphism of the <M>d</M>-th `FiniteRankSchurMultiplier'
 of the invariant <A>lpgroup</A> onto the <M>c</M>-th
-`FiniteRankSchurMultiplier'.  Its restricts the epimorphism
+`FiniteRankSchurMultiplier'.  It restricts the epimorphism
 `EpimorphismCoveringGroups' to the corresponding finite rank
 multipliers.
 </Description>
@@ -56,7 +56,7 @@ computes the image of the free group element <A>elm</A> in the
 a relator contained in the Schur multiplier of <A>lpgroup</A>;
 otherwise, the function fails in computing the image.<P/>
 
-The following example tackels the Schur multiplier of the Grigorchuk 
+The following example tackles the Schur multiplier of the Grigorchuk 
 group.
 <Example><![CDATA[
 gap> G := ExamplesOfLPresentations( 1 );;

@@ -23,7 +23,7 @@ InstallGlobalFunction( LPRES_QSystemOfCoveringGroupByQSystem,
   # nilpotency class
   c:=Maximum(weights);
     
-  # number of generator 
+  # number of generators
   r:=Length(weights);
 
   # number of generators for G/G'
@@ -145,7 +145,7 @@ InstallGlobalFunction( LPRES_CoveringGroupByQSystem,
   # nilpotency class
   c:=Maximum(weights);
     
-  # number of generator 
+  # number of generators
   r:=Length(weights);
 
   # number of generators for G/G'

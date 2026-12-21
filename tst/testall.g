@@ -1,6 +1,6 @@
 ############################################################################
 ##
-#W  testall.gi  		The LPRES-package		René Hartung
+#W  testall.g  		The LPRES-package		René Hartung
 ##
 
 LoadPackage("LPRES");

@@ -56,7 +56,7 @@ InstallGlobalFunction( LPRES_ReduceHNF,
   local corner,	# corner entries in HNF
 	column,	# corresponding column in HNF
   	row,	# corresponding row in HNF
-	q;	# quotient of 
+	q;	# quotient of two entries
  
   # after adding a row to the HNF we have to reduce the 
   # old HNF
@@ -90,7 +90,7 @@ InstallGlobalFunction( LPRES_AddRow,
   local evn,		# reduced <ev>
 	lcm,		# least common multiple
 	i,j,k,l,q,	# loop variables
-	Changed,	# did <ev> changed the HNF?
+	Changed,	# did <ev> change the HNF?
 	B,b;		# check variables
 
   if LPRES_TEST_ALL then 
@@ -140,7 +140,7 @@ InstallGlobalFunction( LPRES_AddRow,
             Append(HNF.mat,[-ev]);
           fi;  
         else 
-          # at before the j-th element
+          # insert before the j-th element
   
           # move the element behind the j-th position
           for k in [Length(HNF.Heads),Length(HNF.Heads)-1..j] do
@@ -184,7 +184,7 @@ InstallGlobalFunction( LPRES_AddRow,
        
           Changed:=true;
         else
-          # both can be reduce
+          # both can be reduced
           q:=GcdRepresentation(HNF.mat[l][i],ev[i]);
           lcm:=Lcm(HNF.mat[l][i],ev[i]);
           if q[1]=0 then

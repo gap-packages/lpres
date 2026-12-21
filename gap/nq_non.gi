@@ -22,7 +22,7 @@ InstallOtherMethod( NilpotentQuotient,
 	time,	# runtime
 	NQs;	# nilpotent quotients of <G> (NilpotentQuotients)
 
-  # InitQuotientSystem works also for non-invariantly LpGroups
+  # InitQuotientSystem works also for non-invariant LpGroups
   Q:=InitQuotientSystem(G);
   NQs:= [ Q.Epimorphism ];
   SetNilpotentQuotients(G,NQs);
@@ -259,7 +259,7 @@ InstallOtherMethod( NilpotentQuotient,
 	time;	# runtime
 
   
-  # InitQuotientSystem works also for non-invariantly LpGroups
+  # InitQuotientSystem works also for non-invariant LpGroups
   Q:=InitQuotientSystem(G);
   NQs:=[ Q.Epimorphism ];
   SetNilpotentQuotients(G,NQs);
@@ -507,7 +507,7 @@ InstallOtherMethod( NqEpimorphismNilpotentQuotient,
       return( NQs[i] );
     fi;
   od;
-  Error("<H> must be nilpotent quotient of <G>");
+  Error("<H> must be a nilpotent quotient of <G>");
   end);
 
 ############################################################################

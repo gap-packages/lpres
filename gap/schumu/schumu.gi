@@ -209,7 +209,7 @@ InstallMethod( GeneratingSetOfMultiplier,
         if not irels[1] = One( FreeGroupOfLpGroup( G ) ) then 
           Add( GensMultiplier.IteratedGens, irels[1] );
         else
-          # since we may loose the images of irel, we need to add its
+          # since we may lose the images of irel, we need to add its
           # image as iterated relators (for FpGroups there's only the 
           # identity in EndomorphismsOfLpGroup
           if not HasIsFinitelyPresentable( G ) or 
@@ -277,7 +277,7 @@ InstallMethod( EndomorphismsOfFRSchurMultiplier,
 	gens,	# generators of the covering group <H> or the image of M(G)
 	T,	# the multiplier of the covering group <H>
 	stack,	# stack for the spinning algorithm
-	g,gImg,	# an iterated relators and its image in <T>
+	g,gImg,	# an iterated relator and its image in <T>
 	GensMultiplier,# generators of the multiplier 
 	endo,	# an endomorphism of the free group underlying <G>
 	imgs,	# for inducing the endomorphisms
