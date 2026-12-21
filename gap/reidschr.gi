@@ -574,8 +574,10 @@ InstallMethod( IsomorphismLpGroup,
 
 # return( GroupHomomorphismByImagesNC( U, U0, GeneratorsOfGroup( U ),
 #         List( GeneratorsOfGroup( U ), x -> Image( embU, ReidemeisterRewriting( U, UnderlyingElement( x ) ) ) ) ) );
+  fam := ElementsFamily( FamilyObj( U0 ) );
   return( GroupHomomorphismByImagesNC( U, U0, GeneratorsOfGroup( U ), 
-          List( GeneratorsOfGroup( U ), x -> Image( embU, UnderlyingElement( x ) ) ) ) );
+          List( GeneratorsOfGroup( U ), 
+                x -> ElementOfLpGroup( fam, Image( embU, UnderlyingElement( x ) ) ) ) ) );
   end);
 
 ############################################################################
