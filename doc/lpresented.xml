@@ -461,7 +461,7 @@ gap> Range(last);
 gap> Display(last);
 generators = [ f1, f2 ]
 fixed relators = [ ]
-endomorphism = [
+endomorphisms = [
 IdentityMapping( <free group on the generators [ f1, f2 ]> ) ]
 iterated relators = [
 f1^2,

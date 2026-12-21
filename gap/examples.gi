@@ -289,7 +289,7 @@ InstallMethod( FreeEngelGroup,
   # generators of the free group
   gens:=GeneratorsOfGroup(F);
 
-  # build the iterated relator ( [u,[u,..[u,v]]] )
+  # build the iterated relator ( [[[u,v],v],..,v] )
   itrel:=Comm(gens[n+1],gens[n+2]);
   for i in [1..c-1] do
     itrel:=Comm(itrel,gens[n+2]);
