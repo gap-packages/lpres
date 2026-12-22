@@ -22,11 +22,11 @@ The features of this package include
 
   - approximating the Schur multiplier of L-presented groups.
 
-There is a manual in the subdirectory `doc` written in plain TeX which
+There is a manual in the subdirectory `doc` which
 describes the functions available.
 
-If you have found a bug or any features missing please let me know
-(Laurent Bartholdi, laurent.bartholdi@gmail.com)
+If you have found a bug or any features missing please let us know at
+<https://github.com/gap-packages/lpres/issues>.
 
 
 ## Contents
@@ -34,7 +34,11 @@ If you have found a bug or any features missing please let me know
 With this version you should have obtained the following files and
 directories:
 
-    README.lpres    this file
+    README.md       this file
+    
+    CHANGES.md      the list of changes
+    
+    COPYING         the license
     
     init.g          the file that initializes this package
     
@@ -47,6 +51,8 @@ directories:
     doc             the manual
     
     gap             the GAP code
+    
+    tst             the test files
 
 
 ## Installation
@@ -69,7 +75,6 @@ If you obtained the package from its git repository, you have to compile
 the manual. For this, enter the directory of lpres (the one containing
 the file `makedoc.g`) and run `gap makedoc.g`.
 
-## BugFixes/Changes/Features Added
+## Changes
 
-* Version 0.1.0:
-  - maintenance taken over by Laurent Bartholdi
+See the file `CHANGES.md`.

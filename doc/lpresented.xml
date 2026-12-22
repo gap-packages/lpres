@@ -60,7 +60,7 @@ gap> frels:=[a^2, b^2, c^2, d^2, b*c*d];;
 gap> endos:=[GroupHomomorphismByImagesNC( F, F, [a, b, c, d], [c^a, d, b, c])];;
 gap> irels:=[Comm( d, d^a ), Comm( d, d^(a*c*a*c*a) )];;
 gap> G:=LPresentedGroup( F, frels, endos, irels );
-<L-presented group on the generators [ a, b, c, d ]>
+<LpGroup on the generators [ a, b, c, d ]>
 ]]></Example>
 </Description>
 </ManSection>
@@ -121,8 +121,8 @@ further details we refer to the diploma thesis <Cite Key="H08"/>.
 <ManSection><Oper Name="FreeEngelGroup" Arg="num n"/>
 <Description>
   returns an L-presentation for the free <A>n</A>-Engel group on
-  <A>num</A> generators; that is, the free group in the variety of
-  <A>num</A>-generated groups satisfying the <A>n</A>-Engel
+  <A>num</A> generators; that is, the free group on <A>num</A>
+  generators in the variety of groups satisfying the <A>n</A>-Engel
   identity.
 </Description>
 </ManSection>
@@ -138,9 +138,9 @@ further details we refer to the diploma thesis <Cite Key="H08"/>.
 <ManSection><Oper Name="FreeNilpotentGroup" Arg="num c"/>
 <Description>
   returns an L-presentation for the free nilpotent group of class
-  <A>c</A> on <A>num</A> generators; that is, the free group in the
-  variety of <A>num</A>-generated, nilpotent groups with nilpotency
-  class <A>c</A>.
+  <A>c</A> on <A>num</A> generators; that is, the free group on
+  <A>num</A> generators in the variety of nilpotent groups with
+  nilpotency class at most <A>c</A>.
 </Description>
 </ManSection>
 
@@ -163,9 +163,9 @@ further details we refer to the diploma thesis <Cite Key="H08"/>.
   see <Cite Key="Bartholdi03"/>.
   <Example><![CDATA[
 gap> LamplighterGroup( IsLpGroup, 2 );
-<L-presented group on the generators [ a, t, u ]>
+<LpGroup on the generators [ a, t, u ]>
 gap> LamplighterGroup( IsLpGroup, CyclicGroup(3) );
-<L-presented group on the generators [ a, t, u ]>
+<LpGroup on the generators [ a, t, u ]>
 ]]></Example></Description>
 </ManSection>
 
@@ -285,7 +285,7 @@ endomorphisms of the underlying free group.</Returns>
 <Example><![CDATA[
 gap> F:=FreeGroup( 2 );;
 gap> G:=LPresentedGroup( F, [ F.1^2 ], [ IdentityMapping( F ) ], [ F.2 ] );
-<L-presented group on the generators [ f1, f2 ]>
+<LpGroup on the generators [ f1, f2 ]>
 gap> FixedRelatorsOfLpGroup( G );
 [ f1^2 ]
 gap> IteratedRelatorsOfLpGroup( G );
@@ -342,7 +342,7 @@ gap> frels:=[ a^2, b^2, c^2, d^2, b*c*d ];;
 gap> endos:=[ GroupHomomorphismByImagesNC( F, F, [ a, b, c, d ], [ c^a, d, b, c ]) ];;
 gap> irels:=[ Comm( d, d^a ), Comm( d, d^(a*c*a*c*a) ) ];;
 gap> G:=LPresentedGroup( F, frels, endos, irels );
-<L-presented group on the generators [ a, b, c, d ]>
+<LpGroup on the generators [ a, b, c, d ]>
 gap> SetUnderlyingInvariantLPresentation( G, G );;
 ]]></Example>
 </Description>
@@ -399,7 +399,7 @@ element obtained by replacing each occurrence of a generator in
 <C>gens</C> and <C>imgs</C> need to have the same length.<P/>
 
 Equality test of elements of L-presented groups is implemented using
-the operation <Ref Func="NqEpimorphismNilpotentQuotient" BookName="nq"/> to compare
+the operation <Ref Oper="NqEpimorphismNilpotentQuotient"/> to compare
 the images in a nilpotent quotient of the group. The implemented
 method successively increases the class of the considered quotient
 until the images differ. Hence, this method may not terminate and it
@@ -427,11 +427,11 @@ gap> F := FreeGroup( "a" );
 gap> H := F / [ F.1^3 ];
 <fp group on the generators [ a ]>
 gap> U := ExamplesOfLPresentations( 8 );
-<L-presented group on the generators [ t, u, v ]>
+<invariant LpGroup of size infinity on the generators [ t, u, v ]>
 gap> aut:=GroupHomomorphismByImagesNC( U, U, [ U.1, U.2, U.3 ], [ U.2, U.3, U.1 ] );
 [ t, u, v ] -> [ u, v, t ]
 gap> SplitExtensionByAutomorphismsLpGroup( U, H, [ aut ] );
-<L-presented group on the generators [ t, u, v, a ]>
+<LpGroup on the generators [ t, u, v, a ]>
 ]]></Example>
 </Description>
 </ManSection>
@@ -457,11 +457,11 @@ gap> G:=F/[ F.1^2, F.2^2, Comm( F.1, F.2 ) ];
 gap> IsomorphismLpGroup( G );
 [ f1, f2 ] -> [ f1, f2 ]
 gap> Range(last);
-<L-presented group on the generators [ f1, f2 ]>
+<invariant LpGroup on the generators [ f1, f2 ]>
 gap> Display(last);
 generators = [ f1, f2 ]
 fixed relators = [ ]
-endomorphism = [
+endomorphisms = [
 IdentityMapping( <free group on the generators [ f1, f2 ]> ) ]
 iterated relators = [
 f1^2,

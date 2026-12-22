@@ -169,7 +169,8 @@ InstallOtherMethod( NilpotentQuotient,
 ##
 #M  NilpotentQuotient ( <LpGroup> ) . . . . . . for invariant LpGroups
 ##
-## attempts to compute the largest nilpotent quotient of <LpGroup>.
+## determines the largest nilpotent quotient of <LpGroup> if it 
+## has a nilpotent quotient system as an attribute.
 ## Note that this method only terminates if <LpGroup> has a largest 
 ## nilpotent quotient.
 ##
@@ -238,8 +239,7 @@ InstallOtherMethod( NilpotentQuotient,
 ##
 #M  NilpotentQuotient( <LpGroup> ) . . . . . . for invariant LpGroups
 ##
-## determines the largest nilpotent quotient of <LpGroup> if it 
-## has a nilpotent quotient system as an attribute.
+## attempts to compute the largest nilpotent quotient of <LpGroup>.
 ## Note that this method only terminates if <LpGroup> has a largest 
 ## nilpotent quotient.
 ##

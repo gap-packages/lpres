@@ -39,7 +39,7 @@ quotient onto the covering group of the class-<A>c</A> quotient.
 </Description>
 </ManSection>
 
-<ManSection><Oper Name="EpimorphismFiniteRankSchurMultiplier" Arg="lpgroup d c"/>
+<ManSection><Oper Name="EpimorphismFiniteRankSchurMultipliers" Arg="lpgroup d c"/>
 <Description>
 computes an epimorphism of the <M>d</M>-th `FiniteRankSchurMultiplier'
 of the invariant <A>lpgroup</A> onto the <M>c</M>-th
@@ -61,24 +61,26 @@ group.
 <Example><![CDATA[
 gap> G := ExamplesOfLPresentations( 1 );;
 gap> gens := GeneratingSetOfMultiplier( G );
-rec( FixedGens := [ b^-2*c^-2*d^-2*b*c*d*b*c*d ],
-  IteratedGens := [ d^-1*a^-1*d^-1*a*d*a^-1*d*a,
-      d^-1*a^-1*c^-1*a^-1*c^-1*a^-1*d^-1*a*c*a*c*a*d*a^-1*c^-1*a^-1*c^-1*a^
-        -1*d*a*c*a*c*a ],
-  BasisGens := [ a^2, b*c*d, b^-2*d^-2*b*c*d*b*c*d, b^-2*c^-2*b*c*d*b*c*d ],
-  Endomorphisms := [ [ a, b, c, d ] -> [ a^-1*c*a, d, b, c ] ] )
+rec( 
+  BasisGens := [ a^2, b*c*d, b^-2*d^-2*(b*c*d)^2, b^-2*c^-2*(b*c*d)^2 ], 
+  Endomorphisms := [ [ a, b, c, d ] -> [ a^-1*c*a, d, b, c ] ], 
+  FixedGens := [ b^-2*c^-2*d^-2*(b*c*d)^2 ], 
+  IteratedGens := 
+    [ d^-1*a^-1*d^-1*a*d*a^-1*d*a, 
+      d^-1*(a^-1*c^-1)^2*a^-1*d^-1*(a*c)^2*a*d*(a^-1*c^-1)^2*a^-1*d*(a*c)^2*a 
+     ] )
 gap> H := FiniteRankSchurMultiplier( G, 5 );
 Pcp-group with orders [ 2, 2, 2 ] 
 gap> GeneratorsOfGroup( H );
-[ g15, g17, g16 ]
+[ g17, g17, g15, g16 ]
 gap> EndomorphismsOfFRSchurMultiplier( G, 5 );
-[ [ g15, g16, g17 ] -> [ g15, id, g16 ] ]
+[ [ g17, g17, g15, g16 ] -> [ g16, g16, g15, id ] ]
 gap> Kernel( last[1] );
 Pcp-group with orders [ 2 ]
 gap> GeneratorsOfGroup( last );
 [ g16 ]
 gap> EpimorphismFiniteRankSchurMultipliers( G, 5, 2 );
-[ g15, g16, g17 ] -> [ g10, id, g13 ]
+[ g17, g17, g15, g16 ] -> [ g13, g13, g10, id ]
 gap> Range( last ) = FiniteRankSchurMultiplier( G, 2 );
 true
 gap> Kernel( EpimorphismFiniteRankSchurMultipliers( G, 5, 2 ) );
@@ -86,12 +88,12 @@ Pcp-group with orders [ 2 ]
 gap> GeneratorsOfGroup( last );
 [ g16 ]
 gap> Kernel( EpimorphismFiniteRankSchurMultipliers( G, 5, 2 ) ) =
-</A> Kernel( EndomorphismsOfFRSchurMultiplier( G, 5 )[1] );
+> Kernel( EndomorphismsOfFRSchurMultiplier( G, 5 )[1] );
 true
 gap> ImageInFiniteRankSchurMultiplier( G, 5, gens.FixedGens[1] );
 g15
 gap> ImageInFiniteRankSchurMultiplier(G,5,Image(gens.Endomorphisms[1],
-</A> gens.IteratedGens[1] ) );
+> gens.IteratedGens[1] ) );
 g16
 gap> ImageInFiniteRankSchurMultiplier(G,5,gens.IteratedGens[1] );
 g17

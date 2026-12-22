@@ -188,7 +188,7 @@ InstallMethod( Display,
 
    # the endomorphisms of the L-presentation
    endos:=EndomorphismsOfLpGroup(G);
-   Print( "endomorphism = [" );
+   Print( "endomorphisms = [" );
    n:=Length(endos);
    if n > 0 then 
      Print( "\n" );

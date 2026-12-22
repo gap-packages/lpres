@@ -18,7 +18,7 @@ The Grigorchuk group is not finitely presentable
 (see <Cite Key="Grigorchuk99"/>). However, in 1985, Igor Lysenok
 (see <Cite Key="Lysenok85"/>) determined the following recursive presentation
 for the Grigorchuk group:
-<Display>\langle a,b,c,d\mid a^2,b^2,c^2,d^2,bcd,[d,d^a]^{\sigma^n},[d,d^{acaca}]^{\sigma^n}, (n\in&NN;)\rangle,</Display>
+<Display>\langle a,b,c,d\mid a^2,b^2,c^2,d^2,bcd,[d,d^a]^{\sigma^n},[d,d^{acaca}]^{\sigma^n}, (n\in&NN;_0)\rangle,</Display>
 where <M>\sigma</M> is the homomorphism of the free group over
 <M>\{a,b,c,d\}</M> which is induced by <M>a\mapsto c^a, b\mapsto d,
 c\mapsto b</M>, and <M>d\mapsto c</M>. Hence, the infinitely many
