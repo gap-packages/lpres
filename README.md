@@ -11,7 +11,7 @@ algorithm for L-presented groups.
 
 The features of this package include
 
-  - creating an L-presented group as new gap object,
+  - creating an L-presented group as a new gap object,
 
   - computing nilpotent quotients of L-presented groups and epimorphisms
     from the L-presented group onto its nilpotent quotients,
