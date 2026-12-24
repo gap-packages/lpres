@@ -65,6 +65,13 @@ DeclareAttribute( "FreeGeneratorsOfFullPreimage", IsSubgroupLpGroup );
 
 ############################################################################
 ##
+#F LPRES_FactorCosetActionOfFreeGroup
+##
+############################################################################
+DeclareGlobalFunction( "LPRES_FactorCosetActionOfFreeGroup" );
+
+############################################################################
+##
 #F LPRES_OrbStab
 ##
 ############################################################################
