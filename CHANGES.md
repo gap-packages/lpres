@@ -1,5 +1,21 @@
 This file describes changes in the lpres package.
 
+## 1.2.0 (2026-12-24)
+
+- Use ACE for coset enumeration whenever both ACE and lpres are loaded, in
+  either order; this now requires GAP 4.13 (#31)
+- Fix wrong presentations of covering groups if a generator of infinite order
+  follows one of finite order (#51)
+- Fix `IsomorphismLpGroup` for subgroups: the images were not in its range
+  (#41)
+- Fix `NqEpimorphismNilpotentQuotient` returning a group instead of a map for
+  some groups with a largest nilpotent quotient (#46)
+- Fix an error in the Schur multiplier functions for classes exceeding the
+  nilpotency class; they now return `fail` (#52)
+- Raise a clear error if `IsInvariantLPresentation` cannot decide (#48)
+- Update Laurent Bartholdi's contact data and add the GAP Team as
+  co-maintainer (#33)
+
 ## 1.1.2 (2026-05-22)
 
 - Fix a path in the ParGAP instructions in the manual (#27)
