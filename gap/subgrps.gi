@@ -807,47 +807,37 @@ InstallMethod( LowIndexSubgroupsLpGroupIterator,
   "for an LpGroup and two positive integers", true, 
   [ IsLpGroup, IsPosInt, IsPosInt ], 0,
   function( G, its, ind )
-  local NextIT, IsDoneIT, ShallowCopyIT, filter, it, g;
+  local fam, fpiter, found, isDone;
 
   # initialization
-  g := Source( EpimorphismFromFpGroup( G, its ) );
+  fam    := ElementsFamily( FamilyObj( G ) );
+  fpiter := LowIndexSubgroupsFpGroupIterator( 
+              Source( EpimorphismFromFpGroup( G, its ) ), ind );
 
-  NextIT := function( iter )
-    local G, fam, U, IT;
+  # the subgroups found so far; shared by all copies of the iterator, as
+  # <fpiter> cannot be copied
+  found := [];
+
+  isDone := function( iter )
+    local U;
     
-    G := iter!.lpgrp;
-    IT := iter!.fpiter;
-
-    fam := ElementsFamily( FamilyObj( G ) );
-
-    repeat 
-      if IsDoneIterator( IT ) then break; fi;
-      U := Subgroup( G, List( GeneratorsOfGroup( NextIterator( IT ) ),
+    while Length( found ) = iter!.pos do
+      if IsDoneIterator( fpiter ) then return( true ); fi;
+      U := Subgroup( G, List( GeneratorsOfGroup( NextIterator( fpiter ) ),
             x -> ElementOfLpGroup( fam, UnderlyingElement( x ) ) ) );
-      if  not ( U in iter!.lis ) then  return( U ); fi;
-    until false;
-    return( fail );
+      if not ( U in found ) then Add( found, U ); fi;
+    od;
+    return( false );
   end;
 
-  IsDoneIT := function( iter )
-   return( IsDoneIterator( iter!.fpiter ) );
-  end;
-
-  ShallowCopyIT := function( iter )
-    return( rec( lpgrp  := iter!.lpgrp, 
-                 lis    := iter!.lis,
-                 fpiter := iter!.fpiter ) );
-  end;
-
-
-  filter := IsIteratorByFunctions and IsAttributeStoringRep and IsMutable;
-
-  it := rec( NextIterator := NextIT, IsDoneIterator := IsDoneIT,
-             ShallowCopy := ShallowCopyIT );
-
-  it!.lpgrp := G;
-  it!.lis := [];
-  it!.fpiter := LowIndexSubgroupsFpGroupIterator( g, ind );
-
-  return( Objectify( NewType( IteratorsFamily, filter ), it ) );
+  return( IteratorByFunctions( rec(
+    pos := 0,
+    NextIterator := function( iter )
+        if isDone( iter ) then Error( "exhausted the iterator <iter>" ); fi;
+        iter!.pos := iter!.pos + 1;
+        return( found[ iter!.pos ] );
+      end,
+    IsDoneIterator := isDone,
+    ShallowCopy := iter -> rec( pos := iter!.pos )
+  ) ) );
   end);
