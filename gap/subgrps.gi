@@ -662,46 +662,54 @@ InstallMethod( DerivedSubgroup,
 
 ############################################################################
 ##
+#F LPRES_NilpotentQuotientIterator( <G>, <func> )
+##
+## iterates over <func>( <epi> ) where <epi> runs through the epimorphisms of
+## <G> onto its class-c quotients for c = 1, 2, ..., up to the largest
+## nilpotent quotient if there is one.
+##
+BindGlobal( "LPRES_NilpotentQuotientIterator",
+  function( G, func )
+
+  # the next epimorphism, or fail; kept until it is returned
+  local lookAhead;
+
+  lookAhead := function( iter )
+    local epi;
+      if not IsBound( iter!.epi ) then
+        epi := NqEpimorphismNilpotentQuotient( iter!.group, iter!.class + 1 );
+        if NilpotencyClassOfGroup( Range( epi ) ) <= iter!.class then 
+          epi := fail;
+        fi;
+        iter!.epi := epi;
+      fi;
+      return( iter!.epi );
+    end;
+
+  return( IteratorByFunctions( rec(
+    group := G,
+    class := 0,
+    NextIterator := function( iter )
+      local epi;
+        epi := lookAhead( iter );
+        if epi = fail then Error( "exhausted the iterator <iter>" ); fi;
+        Unbind( iter!.epi );
+        iter!.class := iter!.class + 1;
+        return( func( epi ) );
+      end,
+    IsDoneIterator := iter -> lookAhead( iter ) = fail,
+    ShallowCopy := iter -> rec( group := iter!.group, class := iter!.class )
+  ) ) );
+  end );
+
+############################################################################
+##
 #M NilpotentQuotientIterator
 ##
 InstallMethod( NilpotentQuotientIterator, 
   "for an LpGroup", true, 
   [ IsLpGroup ], 0, 
-  function( G )
-  local filter, it, NextIterator, IsDoneIterator, ShallowCopyIT;
-
-  NextIterator := function( iter )
-    local H;
-      iter!.class := iter!.class + 1;;
-      H := NilpotentQuotient( iter!.group, iter!.class );
-      if NilpotencyClassOfGroup( H ) < iter!.class then 
-        iter!.max := iter!.class;
-        Error( "exhausted the iterator <iter>" );
-      fi;
-      return( H );
-    end;
- 
-  IsDoneIterator := function( iter )
-      return( iter!.max > 0 );   
-    end;
-
-  ShallowCopyIT := function( iter )
-    return( rec( group := iter!.group,
-                 class := iter!.class, 
-                 max   := iter!.max ) );
-    end;
-
-  filter := IsIteratorByFunctions and IsAttributeStoringRep and IsMutable;
-
-  it := rec( NextIterator := NextIterator, IsDoneIterator := IsDoneIterator,
-             ShallowCopy := ShallowCopyIT );
-
-  it!.group := G;
-  it!.class := 0;
-  it!.max   := 0;
-
-  return( Objectify( NewType( IteratorsFamily, filter ), it ) );
-  end);
+  G -> LPRES_NilpotentQuotientIterator( G, Range ) );
 
 ############################################################################
 ##
@@ -710,41 +718,7 @@ InstallMethod( NilpotentQuotientIterator,
 InstallMethod( NqEpimorphismNilpotentQuotientIterator, 
   "for an LpGroup", true, 
   [ IsLpGroup ], 0, 
-  function( G )
-  local filter, it, NextIterator, IsDoneIterator, ShallowCopyIT;
-
-  NextIterator := function( iter )
-    local epi;
-      iter!.class := iter!.class + 1;;
-      epi := NqEpimorphismNilpotentQuotient( iter!.group, iter!.class );
-      if NilpotencyClassOfGroup( Range( epi ) ) < iter!.class then 
-        iter!.max := iter!.class;
-        Error( "exhausted the iterator <iter>" );
-      fi;
-      return( epi );
-    end;
- 
-  IsDoneIterator := function( iter )
-      return( iter!.max > 0 );   
-    end;
-
-  ShallowCopyIT := function( iter )
-    return( rec( group := iter!.group,
-                 class := iter!.class, 
-                 max   := iter!.max ) );
-    end;
-
-  filter := IsIteratorByFunctions and IsAttributeStoringRep and IsMutable;
-
-  it := rec( NextIterator := NextIterator, IsDoneIterator := IsDoneIterator,
-             ShallowCopy := ShallowCopyIT );
-
-  it!.group := G;
-  it!.class := 0;
-  it!.max   := 0;
-
-  return( Objectify( NewType( IteratorsFamily, filter ), it ) );
-  end);
+  G -> LPRES_NilpotentQuotientIterator( G, IdFunc ) );
 
 ############################################################################
 ##
@@ -753,41 +727,7 @@ InstallMethod( NqEpimorphismNilpotentQuotientIterator,
 InstallMethod( LowerCentralSeriesIterator, 
   "for an LpGroup", true, 
   [ IsLpGroup ], 0, 
-  function( G )
-  local filter, it, NextIterator, IsDoneIterator, ShallowCopyIT;
-
-  NextIterator := function( iter )
-    local epi;
-      iter!.class := iter!.class + 1;;
-      epi := NqEpimorphismNilpotentQuotient( iter!.group, iter!.class );
-      if NilpotencyClassOfGroup( Range( epi ) ) < iter!.class then 
-        iter!.max := iter!.class;
-        Error( "exhausted the iterator <iter>" );
-      fi;
-      return( Kernel( epi ) );
-    end;
- 
-  IsDoneIterator := function( iter )
-      return( iter!.max > 0 );   
-    end;
-
-  ShallowCopyIT := function( iter )
-    return( rec( group := iter!.group,
-                 class := iter!.class, 
-                 max   := iter!.max ) );
-    end;
-
-  filter := IsIteratorByFunctions and IsAttributeStoringRep and IsMutable;
-
-  it := rec( NextIterator := NextIterator, IsDoneIterator := IsDoneIterator,
-             ShallowCopy := ShallowCopyIT );
-
-  it!.group := G;
-  it!.class := 0;
-  it!.max   := 0;
-
-  return( Objectify( NewType( IteratorsFamily, filter ), it ) );
-  end);
+  G -> LPRES_NilpotentQuotientIterator( G, Kernel ) );
 
 ############################################################################
 ##
