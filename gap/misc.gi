@@ -5,17 +5,17 @@
 
 ############################################################################
 ##
-#F  LPRES_WordsOfLengthAtMostN( <list>, <n> )
+#F  LPRES_WordsOfLengthAtMostN( <list>, <n>, <one> )
 ##   
-## returns a list of all words of <list> of length at most <n>
+## returns a list of all words of <list> of length at most <n>; the empty
+## word is <one>
 ##
 InstallGlobalFunction( LPRES_WordsOfLengthAtMostN,
-  function ( list, n )
+  function ( list, n, one )
   local Words,	# list of all words
 	i,g;	# loop variables
 
-# Words:=[ [ list[1]^0 ], list ];
-  Words:=[ [ One( list[1] ) ], list ];
+  Words:=[ [ one ], list ];
   for i in [ 3 .. n+1 ] do 
     Add( Words, [] );
     for g in list do 
