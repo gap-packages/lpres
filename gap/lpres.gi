@@ -424,6 +424,9 @@ InstallMethod( IsInvariantLPresentation,
   if H = fail then 
     return(false);
   fi;
+
+  # the condition is necessary, but not sufficient
+  Error( "cannot decide whether <G> is invariantly L-presented" );
   end);
 
 ############################################################################
